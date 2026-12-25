@@ -14,7 +14,7 @@ The project will demonstrate practical SQL skills, including data manipulation, 
 - **Source file:** `layoffs.csv`
 - **Total Records:** 2,361
 - **Total Columns:** 9
-- **Database:** MySQL / Microsoft SQL Server
+- **Database:** MySQL 8.0
 
 ### Dataset Columns
 
@@ -41,13 +41,13 @@ The project will demonstrate practical SQL skills, including data manipulation, 
 
 ### 2. Data Cleaning
 
-- Identify and remove duplicate records.
-- Investigate and handle NULL and missing values.
-- Standardize inconsistent company names and categorical values.
-- Clean and validate industry and country information.
-- Convert and validate date formats.
-- Review numerical columns for inconsistencies and invalid values.
-- Prepare a clean dataset for exploratory analysis.
+- Create staging tables to preserve the original dataset during cleaning.
+- Identify duplicate records using `ROW_NUMBER()` and `PARTITION BY`.
+- Investigate suspected duplicates, including records for the company Oda.
+- Remove exact duplicate records from the second staging table.
+- Identify and trim leading and trailing spaces in company names using `TRIM()`.
+- Verify duplicate removal and the cleaned record count.
+- **Remaining work:** investigate and handle NULL and missing values, standardize other categorical values, validate industry and country information, convert and validate date formats, and review numerical columns for inconsistencies.
 
 ### 3. Exploratory Data Analysis (EDA)
 
@@ -73,35 +73,37 @@ world_layoffs_data_cleaning_eda/
 
 ## Technologies & Tools
 
-- MySQL 8.0 / MySQL Workbench
-- Microsoft SQL Server / SQL Server Management Studio (SSMS)
+- MySQL 8.0
+- MySQL Workbench
 - SQL
-- T-SQL
 - Git & GitHub
 
 ## Project Workflow
 
-1. Database and table creation.
-2. Import and insert the original dataset.
-3. Perform data quality assessment.
-4. Execute data cleaning operations.
-5. Validate the cleaned dataset.
-6. Perform exploratory data analysis.
-7. Document findings and insights.
+1. Database and table creation. **(Completed)**
+2. Import and insert the original dataset. **(Completed)**
+3. Perform data quality assessment. **(In Progress)**
+4. Execute data cleaning operations. **(In Progress)**
+5. Validate the cleaned dataset. **(In Progress)**
+6. Perform exploratory data analysis. **(Pending)**
+7. Document findings and insights. **(Pending)**
 
 ## Project Status
 
-**Current Stage:** Project Initialisation & Database Setup
+**Current Stage:** Database Setup Completed & Data Cleaning In Progress
 
-| Task                        | Status    |
-| --------------------------- | --------- |
-| Repository initialisation   | Completed |
-| Dataset identification      | Completed |
-| Database and table creation | Pending   |
-| Data insertion              | Pending   |
-| Data cleaning               | Pending   |
-| Exploratory Data Analysis   | Pending   |
-| Final documentation         | Pending   |
+| Task                        | Status      |
+| --------------------------- | ----------- |
+| Repository initialisation   | Completed   |
+| Dataset identification      | Completed   |
+| Database and table creation | Completed   |
+| Data insertion              | Completed   |
+| Duplicate identification    | Completed   |
+| Duplicate removal           | Completed   |
+| Company name trimming       | Completed   |
+| Remaining data cleaning     | In Progress |
+| Exploratory Data Analysis   | Pending     |
+| Final documentation         | In Progress |
 
 ## Learning Outcomes
 
@@ -109,6 +111,6 @@ This project aims to strengthen practical SQL skills through a real-world datase
 
 ---
 
-**Author:** Francis
+**Author:** Francis Parwez
 
 **Project:** World Layoffs - Data Cleaning & Exploratory Data Analysis
